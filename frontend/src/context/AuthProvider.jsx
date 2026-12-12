@@ -11,7 +11,7 @@ export default function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // On first load, ask the backend who is logged in (using the cookie)
+  
     useEffect(() => {
         getCurrentUser()
             .then((data) => setUser(data.user))
