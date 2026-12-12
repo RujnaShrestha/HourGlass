@@ -1,13 +1,28 @@
 @import "tailwindcss";
+
+/* Colours taken from the Hourglass Figma design */
 @theme {
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-900: #134e4a;
+    --font-sans: "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --color-cream: #e8d6ca;
+    --color-card: #f6e9e1;
+    --color-terms-card: #f9f3ed;
+    --color-panel: #c8c9d5;
+    --color-field: #d9d9d9;
+
+    --color-sage: #cbccbe;
+    --color-sage-dark: #b9bbaa;
+    --color-lavender: #afb4d5;
+    --color-rose: #c97a80;
+    --color-track: #e0e0e5;
+    --color-light: #f2e6de;
+
+    --color-ink: #3a4151;
+    --color-ink-soft: #5c6070;
+    --color-link: #2b2d8a;
 }
 
-html {
-  scroll-behavior: smooth;
+body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
 }
