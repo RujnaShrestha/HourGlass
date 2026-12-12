@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
+import Alert from "../components/ui/Alert.jsx";
 import AuthCard from "../components/ui/AuthCard.jsx";
 import Input from "../components/ui/Input.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Button from "../components/ui/Button.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import { validateRegister } from "../utils/validators.js";
 
 export default function Register() {
@@ -16,28 +18,50 @@ export default function Register() {
     });
     const [errors, setErrors] = useState({});
     const [notice, setNotice] = useState("");
+    const [serverError, setServerError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const { register } = useAuth();
+    const navigate = useNavigate();
 
     function handleChange(event) {
         const { name, value, type, checked } = event.target;
         setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
         setErrors((current) => ({ ...current, [name]: undefined }));
         setNotice("");
+        setServerError("");
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
         const nextErrors = validateRegister(form);
         setErrors(nextErrors);
         setNotice("");
+        setServerError("");
 
         if (Object.keys(nextErrors).length > 0) return;
 
-        
-        setNotice("Your details look good. Connecting this form to the backend is part of Sprint 3.");
+        setSubmitting(true);
+        try {
+            await register({
+                username: form.username.trim(),
+                email: form.email.trim(),
+                password: form.password,
+            });
+            navigate("/login", { state: { registered: true } });
+        } catch (error) {
+            setServerError(error.message);
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     return (
         <AuthCard subtitle="Sign-up">
+            {serverError && (
+                <div className="mb-3">
+                    <Alert>{serverError}</Alert>
+                </div>
+            )}
             {notice && (
                 <div className="mb-3 rounded-xl bg-white/50 p-3 text-xs text-ink" role="status">
                     {notice}
@@ -102,8 +126,8 @@ export default function Register() {
                     )}
                 </div>
 
-                <Button type="submit" variant="field" className="mx-auto mt-1 min-w-36 text-lg">
-                    Register
+                <Button type="submit" variant="field" disabled={submitting} className="mx-auto mt-1 min-w-36 text-lg">
+                    {submitting ? "Creating account..." : "Register"}
                 </Button>
             </form>
 

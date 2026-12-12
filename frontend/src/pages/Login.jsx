@@ -1,37 +1,63 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
+import Alert from "../components/ui/Alert.jsx";
 import AuthCard from "../components/ui/AuthCard.jsx";
 import Input from "../components/ui/Input.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Button from "../components/ui/Button.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import { validateLogin } from "../utils/validators.js";
 
 export default function Login() {
     const [form, setForm] = useState({ username: "", password: "" });
     const [errors, setErrors] = useState({});
     const [notice, setNotice] = useState("");
+    const [serverError, setServerError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const { login } = useAuth();
+    const location = useLocation();
 
     function handleChange(event) {
         const { name, value } = event.target;
         setForm((current) => ({ ...current, [name]: value }));
         setErrors((current) => ({ ...current, [name]: undefined }));
         setNotice("");
+        setServerError("");
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
         const nextErrors = validateLogin(form);
         setErrors(nextErrors);
         setNotice("");
+        setServerError("");
 
         if (Object.keys(nextErrors).length > 0) return;
 
-      setNotice("Your details look good. Connecting this form to the backend is part of Sprint 3.");
+        setSubmitting(true);
+        try {
+            
+            await login({ username: form.username.trim(), password: form.password });
+        } catch (error) {
+            setServerError(error.message);
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     return (
         <AuthCard subtitle="Login">
+            {location.state?.registered && (
+                <div className="mb-3">
+                    <Alert type="success">Account created. You can log in now.</Alert>
+                </div>
+            )}
+            {serverError && (
+                <div className="mb-3">
+                    <Alert>{serverError}</Alert>
+                </div>
+            )}
             {notice && (
                 <div className="mb-3 rounded-xl bg-white/50 p-3 text-xs text-ink" role="status">
                     {notice}
@@ -67,8 +93,8 @@ export default function Login() {
                     Forgot Password?
                 </button>
 
-                <Button type="submit" variant="field" className="mx-auto min-w-36 text-lg">
-                    Login
+                <Button type="submit" variant="field" disabled={submitting} className="mx-auto min-w-36 text-lg">
+                    {submitting ? "Logging in..." : "Login"}
                 </Button>
             </form>
 
