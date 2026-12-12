@@ -7,10 +7,19 @@ export async function createUsersTable() {
       username VARCHAR(30) NOT NULL,
       email VARCHAR(255) NOT NULL,
       password_hash TEXT NOT NULL,
+      role VARCHAR(20) NOT NULL DEFAULT 'student'
+        CHECK (role IN ('Admin', 'student')),
       created_at TIMESTAMP NOT NULL DEFAULT NOW()
     )
   `);
- 
+
+  // For databases that already have a users table without the role column
+  await pool.query(`
+    ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'student'
+    CHECK (role IN ('teacher', 'student'))
+  `);
+
   await pool.query(
     "CREATE UNIQUE INDEX IF NOT EXISTS users_username_lower_idx ON users (LOWER(username))",
   );
@@ -19,7 +28,7 @@ export async function createUsersTable() {
   );
 }
 
-const PUBLIC_COLUMNS = "id, username, email, created_at";
+const PUBLIC_COLUMNS = "id, username, email, role, created_at";
 
 export async function findByUsername(username) {
   const result = await pool.query(
