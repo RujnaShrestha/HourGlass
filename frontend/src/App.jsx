@@ -12,6 +12,8 @@ import NotFound from "./pages/NotFound.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import GuestRoute from "./routes/GuestRoute.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
+import RoleRoute from "./routes/RoleRoute.jsx";
+import AdminUsers from "./pages/AdminUsers.jsx";
 
 function ScrollToTop() {
     const { pathname, hash } = useLocation();
@@ -47,6 +49,9 @@ export default function App() {
                     <Route element={<ProtectedRoute />}>
                         <Route element={<DashboardLayout />}>
                             <Route path="/dashboard" element={<Dashboard />} />
+                            <Route element={<RoleRoute roles={["admin"]} />}>
+                                <Route path="/admin/users" element={<AdminUsers />} />
+                            </Route>
                         </Route>
                     </Route>
                     <Route element={<AuthLayout />}>
