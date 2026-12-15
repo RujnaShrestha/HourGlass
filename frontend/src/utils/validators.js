@@ -51,3 +51,36 @@ export function validateRegister({
 
     return errors;
 }
+
+
+export function validateUser({ username = "", email = "", password = "", role = "" }, { passwordRequired }) {
+    const errors = {};
+
+    if (username.trim().length < 3) {
+        errors.username = "Username must be at least 3 characters";
+    } else if (username.trim().length > 30) {
+        errors.username = "Username must be at most 30 characters";
+    } else if (!USERNAME_REGEX.test(username.trim())) {
+        errors.username = "Username can only use letters, numbers and underscores";
+    }
+
+    if (!email.trim()) {
+        errors.email = "Email is required";
+    } else if (!EMAIL_REGEX.test(email.trim())) {
+        errors.email = "Enter a valid email address";
+    }
+
+    if (!["admin", "student"].includes(role)) {
+        errors.role = "Choose a role";
+    }
+
+    if (passwordRequired || password) {
+        if (password.length < 8) {
+            errors.password = "Password must be at least 8 characters";
+        } else if (password.length > 72) {
+            errors.password = "Password must be at most 72 characters";
+        }
+    }
+
+    return errors;
+}
