@@ -25,7 +25,7 @@ export function validateRegister(body) {
     return "Password must be at least 8 characters";
   }
   if (password.length > 72) {
-    // bcrypt only uses the first 72 bytes
+   
     return "Password must be at most 72 characters";
   }
   return null;
@@ -41,6 +41,38 @@ export function validateLogin(body) {
     !password
   ) {
     return "Username and password are required";
+  }
+  return null;
+}
+
+export const ROLES = ["admin", "student"];
+
+export function validateUser(body, { passwordRequired }) {
+  const { username, email, password, role } = body ?? {};
+
+  if (typeof username !== "string" || typeof email !== "string") {
+    return "Username and email are required";
+  }
+  const name = username.trim();
+  if (name.length < 3 || name.length > 30) {
+    return "Username must be 3 to 30 characters";
+  }
+  if (!USERNAME_REGEX.test(name)) {
+    return "Username can only contain letters, numbers and underscores";
+  }
+  if (!EMAIL_REGEX.test(email.trim())) {
+    return "Email is not valid";
+  }
+  if (!ROLES.includes(role)) {
+    return "Role must be admin or student";
+  }
+  if (passwordRequired || (password !== undefined && password !== "")) {
+    if (typeof password !== "string" || password.length < 8) {
+      return "Password must be at least 8 characters";
+    }
+    if (password.length > 72) {
+      return "Password must be at most 72 characters";
+    }
   }
   return null;
 }
