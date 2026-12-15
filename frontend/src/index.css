@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Colours taken from the Hourglass Figma design */
+
 @theme {
     --font-sans: "Ubuntu", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -20,6 +20,14 @@
     --color-ink: #3a4151;
     --color-ink-soft: #5c6070;
     --color-link: #2b2d8a;
+
+   
+    --color-olive: #434e3c;
+    --color-mint: #d7dfcc;
+    --color-thead: #dcddcd;
+    --color-row: #fbf3ee;
+    --color-blush: #f0d5cd;
+    --color-wine: #8a3b3b;
 }
 
 body {
