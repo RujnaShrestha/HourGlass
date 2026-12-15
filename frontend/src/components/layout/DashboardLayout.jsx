@@ -19,7 +19,7 @@ const iconButton =
     "flex size-10 items-center justify-center rounded-full text-ink hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink";
 
 export default function DashboardLayout() {
-    const { logout } = useAuth();
+    const { logout, isAdmin } = useAuth();
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -78,6 +78,15 @@ export default function DashboardLayout() {
 
                         {menuOpen && (
                             <div className="absolute right-0 top-full z-10 mt-2 w-40 rounded-2xl bg-card p-2 shadow-sm ring-1 ring-black/5">
+                                {isAdmin && (
+                                    <Link
+                                        to="/admin/users"
+                                        onClick={() => setMenuOpen(false)}
+                                        className="block w-full rounded-xl px-4 py-2 text-left text-sm font-medium text-ink hover:bg-black/5"
+                                    >
+                                        Users
+                                    </Link>
+                                )}
                                 <button
                                     type="button"
                                     onClick={handleLogout}
