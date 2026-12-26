@@ -9,6 +9,8 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import titleRoutes from "./routes/titleRoutes.js";
 import { initDb } from "./config/initDb.js";
+import profileRoutes from "./routes/profileRoutes.js";
+import { UPLOAD_ROOT } from "./config/paths.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -22,6 +24,7 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
+app.use("/uploads/avatars", express.static(`${UPLOAD_ROOT}/avatars`));
 
 app.get("/", (req, res) => {
   res.send("Hourglass backend is running");
@@ -33,6 +36,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/profile", profileRoutes);
 app.use("/api/titles", titleRoutes);
 
 app.use(notFound);

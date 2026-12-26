@@ -10,6 +10,7 @@ import {
   updateUser,
   removeUser,
 } from "../models/userModel.js";
+import { removeUpload } from "../utils/files.js";
 
 function parseId(value) {
   const id = Number(value);
@@ -85,5 +86,6 @@ export async function deleteUser(req, res) {
   if (!user) {
     throw new AppError("User not found", 404);
   }
+  await removeUpload(user.avatar_path);
   res.json({ message: "User deleted", user });
 }

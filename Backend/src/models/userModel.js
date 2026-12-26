@@ -26,6 +26,7 @@ export async function createUsersTable() {
   await pool.query(
     "ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'student'))",
   );
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_path TEXT");
 
   await pool.query(
     "CREATE UNIQUE INDEX IF NOT EXISTS users_username_lower_idx ON users (LOWER(username))",
@@ -35,7 +36,7 @@ export async function createUsersTable() {
   );
 }
 
-const PUBLIC_COLUMNS = "id, username, email, role, created_at";
+const PUBLIC_COLUMNS = "id, username, email, role,avatar_path, created_at";
 
 export async function findByUsername(username) {
   const result = await pool.query(
@@ -109,4 +110,11 @@ export async function upsertAdmin(username, email, passwordHash) {
     throw new Error(`ADMIN_USERNAME "${username}" is already used by another account`);
   }
   await createUser(username, email, passwordHash, "admin");
+}
+export async function setAvatar(id, avatarPath) {
+  const result = await pool.query(
+    `UPDATE users SET avatar_path = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [avatarPath, id],
+  );
+  return result.rows[0];
 }
