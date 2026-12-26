@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Container from "../layout/Container.jsx";
 import Button from "../ui/Button.jsx";
+import girlImage from "../../assets/hourglass-girl.png";
 
 export default function Hero() {
     return (
@@ -31,7 +32,7 @@ export default function Hero() {
 
                 <div className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
                     <img
-                        src="/hourglass-girl.png"
+                        src={girlImage}
                         alt="Girl studying on her laptop"
                         className="mx-auto h-auto w-full max-w-sm [image-rendering:pixelated]"
                     />
