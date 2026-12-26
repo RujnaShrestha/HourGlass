@@ -76,3 +76,14 @@ export function validateUser(body, { passwordRequired }) {
   }
   return null;
 }
+
+export function validateTitle(body) {
+  const { name } = body ?? {};
+  if (typeof name !== "string" || !name.trim()) {
+    return "Title is required";
+  }
+  if (name.trim().length > 40) {
+    return "Title must be at most 40 characters";
+  }
+  return null;
+}
