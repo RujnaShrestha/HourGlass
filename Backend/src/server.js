@@ -7,6 +7,7 @@ import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import titleRoutes from "./routes/titleRoutes.js";
 import { initDb } from "./config/initDb.js";
 
 const app = express();
@@ -32,6 +33,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/titles", titleRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
