@@ -10,6 +10,7 @@ import Register from "./pages/Register.jsx";
 import TermsAndConditions from "./pages/TermsAndConditions.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import StudyHome from "./pages/StudyHome.jsx";
 import GuestRoute from "./routes/GuestRoute.jsx";
 import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 import RoleRoute from "./routes/RoleRoute.jsx";
@@ -45,6 +46,9 @@ export default function App() {
                     <Route element={<Layout />}>
                         <Route path="/" element={<Home />} />
                         <Route path="/not-found" element={<NotFound />} />
+                    </Route>
+                    <Route element={<DashboardLayout />}>
+                        <Route path="/home" element={<StudyHome />} />
                     </Route>
                     <Route element={<ProtectedRoute />}>
                         <Route element={<DashboardLayout />}>
