@@ -21,7 +21,7 @@ const iconButton =
 export default function DashboardLayout() {
     const { user, logout, isAdmin } = useAuth();
     const { pathname } = useLocation();
-    const isHome = pathname === "/home"; // the Figma home screen has no footer
+    const isHome = pathname === "/home"; 
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
 

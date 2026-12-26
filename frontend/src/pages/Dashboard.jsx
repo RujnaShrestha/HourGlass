@@ -1,5 +1,6 @@
 import Container from "../components/layout/Container.jsx";
-import Button from "../components/ui/Button.jsx";
+import AvatarUploader from "../components/profile/AvatarUploader.jsx"; // Edit ID button
+import ProfilePhoto from "../components/profile/ProfilePhoto.jsx"; // photo on the card
 import { useAuth } from "../hooks/useAuth.js";
 
 const tinyLabel = "text-[9px] font-medium uppercase tracking-[0.18em] text-ink-soft";
@@ -18,7 +19,6 @@ function DetailRow({ label, value, capitalize = false }) {
 export default function Dashboard() {
     const { user } = useAuth();
     const created = new Date(user.created_at);
-    const initial = (user.username?.[0] ?? "U").toUpperCase();
 
     const memberSinceShort = created.toLocaleDateString("en-US", {
         month: "short",
@@ -34,7 +34,6 @@ export default function Dashboard() {
 
             <section className="mt-5 rounded-3xl bg-card p-5 ring-1 ring-black/5 sm:p-7">
                 <div className="grid items-center gap-8 md:grid-cols-[17rem_1fr] md:gap-10">
-                    {/* Left: ID card */}
                     <div>
                         <article className="overflow-hidden rounded-2xl bg-light ring-1 ring-black/10">
                             <div className="relative overflow-hidden bg-panel px-4 py-4">
@@ -64,12 +63,7 @@ export default function Dashboard() {
 
                             <div className="px-4 pb-4 pt-4">
                                 <div className="flex items-center gap-3">
-                                    <div
-                                        aria-hidden="true"
-                                        className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-panel text-2xl font-medium text-ink"
-                                    >
-                                        {initial}
-                                    </div>
+                                    <ProfilePhoto user={user} />
                                     <div className="min-w-0">
                                         <p className="truncate text-lg font-bold text-ink">{user.username}</p>
                                         <span className="mt-1 inline-block rounded-full bg-sage px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-ink">
@@ -98,12 +92,9 @@ export default function Dashboard() {
                             </div>
                         </article>
 
-                        <Button variant="primary" className="mt-3 w-full">
-                            Edit ID
-                        </Button>
+                        <AvatarUploader />
                     </div>
 
-                    {/* Right: account details */}
                     <div>
                         <p className={tinyLabel}>Hourglass account</p>
                         <h2 className="mt-2 text-2xl font-bold text-ink">Your Hourglass ID</h2>
