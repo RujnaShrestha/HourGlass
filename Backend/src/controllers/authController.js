@@ -52,7 +52,8 @@ export async function login(req, res) {
       username: user.username,
       email: user.email,
       role: user.role,
-       created_at: user.created_at,
+      avatar_path: user.avatar_path,
+      created_at: user.created_at,
     },
   });
 }
